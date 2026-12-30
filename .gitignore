@@ -1,0 +1,26 @@
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+myslp/database/private/
+*.pem
+*.key
+*.p12
+*.jks
+
+# Build output and dependencies
+node_modules/
+dist/
+target/
+
+# Logs
+logs/
+*.log
+*.log.*
+
+# Editor, tool and OS files
+.idea/
+*.iml
+.vscode/
+.github/modernize/
+.DS_Store

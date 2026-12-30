@@ -1,0 +1,81 @@
+/* Top navigation */
+.top-nav {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  height: 64px; padding: 0 48px; flex-shrink: 0;
+  background: var(--bg-surface); border-bottom: 1px solid var(--border);
+}
+.brand { display: flex; align-items: center; gap: 8px; color: var(--text); font-size: 18px; line-height: 26px; font-weight: 600; }
+.brand:hover { text-decoration: none; }
+.brand img { width: 12px; height: 12px; }
+.nav-actions { display: flex; align-items: center; gap: 20px; }
+.nav-link { color: var(--text-secondary); font-weight: 500; }
+.nav-email { color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Page body */
+.page { width: 100%; max-width: 1440px; margin: 0 auto; padding: 32px 48px 48px; display: flex; flex-direction: column; gap: 24px; flex: 1; }
+.page-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+.page-header .credit { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.page-header .credit-value { font-size: 28px; line-height: 36px; font-weight: 600; color: var(--success); }
+
+/* Dashboard tabs */
+.tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs a { padding: 8px 14px; border-radius: var(--radius); color: var(--text-secondary); font-weight: 500; white-space: nowrap; }
+.tabs a:hover { text-decoration: none; color: var(--text); }
+.tabs a.active { background: var(--accent-subtle); color: var(--accent); }
+
+.back-link { display: inline-flex; align-items: center; gap: 4px; }
+
+/* Auth pages */
+.auth-wrap { display: flex; justify-content: center; padding: 96px 16px; }
+.auth-card { width: 100%; max-width: 440px; padding: 32px; gap: 20px; }
+.auth-card.wide { max-width: 560px; }
+.auth-foot { text-align: center; color: var(--text-secondary); }
+
+/* Home page */
+.hero { background: var(--bg-surface); border-bottom: 1px solid var(--border); padding: 96px; display: flex; gap: 64px; align-items: center; }
+.hero-text { flex: 1; display: flex; flex-direction: column; gap: 20px; min-width: 0; max-width: 760px; }
+.features { padding: 64px 96px; display: flex; flex-direction: column; gap: 24px; }
+.feature-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.feature { gap: 12px; }
+.feature-icon { background: var(--accent-subtle); border-radius: 10px; padding: 10px; width: 44px; height: 44px; }
+.feature-icon img { width: 24px; height: 24px; display: block; }
+.footer { background: var(--bg-surface); border-top: 1px solid var(--border); padding: 24px 96px; display: flex; justify-content: space-between; gap: 16px; font-size: 12px; line-height: 16px; color: var(--text-secondary); margin-top: auto; }
+
+/* QR scanner */
+.qr-box {
+  width: 320px; max-width: 100%; height: 260px; border: 1px dashed var(--border); border-radius: var(--radius-lg);
+  background: var(--bg-subtle); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; overflow: hidden; position: relative;
+}
+.qr-box img.qr-icon { width: 72px; height: 72px; }
+.qr-reader { position: absolute; inset: 0; }
+.qr-reader video { width: 100% !important; height: 100% !important; object-fit: cover; }
+.hidden { display: none !important; }
+
+/* Charts */
+.chart { position: relative; height: 280px; width: 100%; }
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .hero { padding: 64px 48px; gap: 40px; }
+  .features { padding: 48px; }
+  .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer { padding: 24px 48px; }
+}
+@media (max-width: 768px) {
+  .top-nav { padding: 0 16px; }
+  .nav-actions { gap: 12px; }
+  .nav-email { display: none; }
+  .page { padding: 20px 16px 32px; gap: 20px; }
+  .page-header { flex-direction: column; align-items: flex-start; }
+  .page-header .credit { align-items: flex-start; }
+  .auth-wrap { padding: 32px 16px; }
+  .auth-card { padding: 24px; }
+  .hero { padding: 40px 16px; }
+  .features { padding: 40px 16px; }
+  .footer { padding: 20px 16px; flex-direction: column; }
+  .chart { height: 240px; }
+}
+@media (max-width: 480px) {
+  .feature-grid { grid-template-columns: minmax(0, 1fr); }
+}
